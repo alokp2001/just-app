@@ -1,0 +1,1264 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spark — Dating & Live Video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14110F;
+  --side:#1B1613;
+  --surface:#241D19;
+  --surface2:#312721;
+  --line:#40332B;
+  --card-bg:#362A23;
+  --card-art:#524035;
+  --text:#FAF6F2;
+  --muted:#BFAEA2;
+  --orange:#FF7A1A;
+  --orange-soft:rgba(255,122,26,.16);
+  --orange-hover:#FF8F3D;
+  --danger:#FF5E3A;
+  --lime:#C6F36B;
+  --sky:#6FD6FF;
+  --gold:#FFD166;
+  --bottom-nav-h:64px;
+}
+[data-theme="light"]{
+  --bg:#FAF6F2;
+  --side:#FFFFFF;
+  --surface:#FFFFFF;
+  --surface2:#F3EAE2;
+  --line:#E6D8CC;
+  --card-bg:#EBDCD0;
+  --card-art:#C9B2A1;
+  --text:#1C1612;
+  --muted:#6E5C50;
+  --orange:#EA660C;
+  --orange-soft:rgba(234,102,12,.12);
+  --orange-hover:#FF7A1A;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;height:100dvh}
+body{
+  margin:0;
+  font-family:Inter,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+.app{display:flex;height:100vh;height:100dvh;width:100%;overflow:hidden}
+
+/* sidebar */
+.side{
+  flex:0 0 264px;
+  background:var(--side);
+  border-right:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  padding:18px 14px;
+  gap:3px;
+  overflow-y:auto;
+  z-index:30;
+}
+.logo{
+  font-family:'Space Grotesk';
+  font-weight:700;
+  font-size:26px;
+  letter-spacing:-.5px;
+  color:var(--orange);
+  padding:0 12px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.plus-pill{
+  font-size:11px;
+  font-weight:700;
+  padding:3px 8px;
+  border-radius:10px;
+  background:var(--orange-soft);
+  color:var(--orange);
+  border:1px solid var(--orange);
+}
+.grp{font-size:11px;letter-spacing:1.2px;color:var(--muted);font-weight:600;padding:12px 12px 5px}
+.nav{
+  height:42px;
+  padding:0 12px;
+  border-radius:12px;
+  border:0;
+  background:none;
+  color:var(--muted);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:14px;
+  font-weight:600;
+  width:100%;
+  text-align:left;
+  transition:background .15s,color .15s;
+}
+.nav:hover{background:rgba(128,128,128,.08);color:var(--text)}
+.nav.on{background:var(--orange-soft);color:var(--orange)}
+.nav .badge{
+  margin-left:auto;
+  min-width:22px;
+  height:22px;
+  padding:0 6px;
+  border-radius:11px;
+  background:var(--orange);
+  color:#14110F;
+  font-size:12px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.nav .live{margin-left:auto;font-size:11px;color:var(--lime);display:flex;align-items:center;gap:6px}
+.nav .live i{width:7px;height:7px;border-radius:4px;background:var(--lime)}
+.me{
+  margin-top:auto;
+  padding:10px 12px;
+  border-radius:16px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  color:var(--text);
+  text-align:left;
+}
+.avatar{
+  background:var(--card-bg);
+  overflow:hidden;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  border-radius:50%;
+  flex:0 0 auto;
+}
+.avatar svg{width:80%;fill:var(--card-art)}
+.av-wrap{position:relative;flex:0 0 auto}
+.online-dot{
+  position:absolute;right:0;bottom:0;width:12px;height:12px;
+  border-radius:50%;background:var(--lime);border:2px solid var(--surface);
+}
+
+/* main */
+.main{flex:1;min-width:0;display:flex;flex-direction:column;height:100%;overflow:hidden}
+.top{
+  height:62px;
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:0 24px;
+  border-bottom:1px solid var(--line);
+  background:var(--bg);
+}
+.top h1{margin:0;font-family:'Space Grotesk';font-size:21px;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .grow{flex:1}
+.icon-btn{
+  position:relative;
+  width:40px;height:40px;border-radius:12px;
+  border:1px solid var(--line);background:var(--surface);color:var(--text);
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.menu{display:none}
+.icon-btn .dot{
+  position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;
+  border-radius:9px;background:var(--orange);color:#14110F;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.lang-sel{
+  height:40px;padding:0 10px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);font-size:12px;font-weight:600;
+}
+.online{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.online i{width:8px;height:8px;border-radius:4px;background:var(--lime)}
+.content{
+  flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;
+  padding:20px 24px;-webkit-overflow-scrolling:touch;
+}
+.view{display:none;min-height:100%}
+.view.on{display:block}
+#v-live.on,#v-messages.on{height:100%}
+
+/* controls */
+.btn{
+  height:42px;padding:0 16px;border-radius:21px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);font-size:14px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;
+  transition:background .15s,border-color .15s,transform .1s;
+}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--orange);border-color:var(--orange);color:#14110F;font-weight:700}
+.btn.pri:hover{background:var(--orange-hover);border-color:var(--orange-hover)}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:#14110F;font-weight:700}
+.btn.danger{border-color:var(--danger);color:var(--danger)}
+.btn.sm{height:34px;padding:0 12px;font-size:12px}
+.round{
+  display:flex;align-items:center;justify-content:center;border-radius:50%;
+  border:1px solid var(--line);background:var(--surface);color:var(--text);
+  flex:0 0 auto;transition:transform .12s,background .15s,border-color .15s,color .15s;
+}
+.round:active{transform:scale(.94)}
+.pill{
+  height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);
+  background:var(--surface);color:var(--muted);font-size:13px;font-weight:600;
+}
+.pill.on{border-color:var(--orange);background:var(--orange-soft);color:var(--orange)}
+.chip{padding:6px 12px;border-radius:16px;background:var(--surface2);font-size:13px;border:1px solid var(--line)}
+.label{font-size:11px;letter-spacing:1px;color:var(--muted);font-weight:700;text-transform:uppercase}
+.panel{padding:18px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
+.sub{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+
+/* discover */
+.disc{display:flex;flex-direction:column;align-items:center;gap:18px;max-width:460px;margin:0 auto;padding-bottom:24px}
+.deckwrap{width:100%;max-width:440px;min-width:0}
+.deck{position:relative;height:min(500px,calc(100dvh - 300px));min-height:340px;width:100%}
+.card{
+  position:absolute;inset:0;border-radius:28px;overflow:hidden;
+  background:var(--card-bg);border:2px solid var(--line);
+  touch-action:none;cursor:grab;will-change:transform,opacity;
+  transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .28s ease,border-color .15s ease;
+  user-select:none;
+}
+.card:active{cursor:grabbing}
+.card.back{transform:scale(.94) translateY(14px);opacity:.55;pointer-events:none}
+.card.dragging{transition:none}
+.card.like-glow{border-color:var(--lime)}
+.card.pass-glow{border-color:var(--orange)}
+.card .art{position:absolute;left:50%;transform:translateX(-50%);bottom:24%;width:min(300px,68%);fill:var(--card-art)}
+.card .info{
+  position:absolute;inset:auto 0 0 0;padding:90px 20px 18px;
+  background:linear-gradient(to top,rgba(16,12,9,.94),rgba(16,12,9,0));color:#FAF6F2;
+}
+.card .name{font-family:'Space Grotesk';font-weight:700;font-size:clamp(23px,4vw,28px);display:flex;align-items:center;gap:8px}
+.prompt-box{
+  margin-top:10px;padding:10px 12px;border-radius:14px;
+  background:rgba(20,17,15,.65);border:1px solid rgba(255,255,255,.14);font-size:13px;
+}
+.prompt-box small{display:block;font-size:11px;color:var(--orange);font-weight:700;margin-bottom:2px}
+.card-menu-btn{
+  position:absolute;top:24px;right:14px;z-index:4;width:36px;height:36px;
+  border-radius:50%;border:0;background:rgba(20,17,15,.65);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+}
+.photo-tap{position:absolute;top:0;bottom:35%;width:45%;z-index:2}
+.photo-tap.left{left:0}.photo-tap.right{right:0}
+.stamp{
+  position:absolute;top:38px;padding:6px 14px;border:3px solid;border-radius:12px;
+  background:rgba(20,17,15,.82);font-family:'Space Grotesk';font-weight:700;font-size:22px;
+  letter-spacing:2px;opacity:0;pointer-events:none;z-index:3;
+}
+.stamp.like{left:20px;color:var(--lime);border-color:var(--lime);transform:rotate(-10deg)}
+.stamp.nope{right:20px;color:var(--orange);border-color:var(--orange);transform:rotate(10deg)}
+
+.actions{display:flex;align-items:center;justify-content:center;gap:12px;padding-top:16px;flex-wrap:wrap}
+.act-lg{width:56px;height:56px}
+.like-btn{border-color:var(--orange);color:var(--orange)}
+.like-btn.liked{background:var(--orange);border-color:var(--orange);color:#14110F}
+.like-btn.liked .ico{fill:currentColor;stroke:none}
+.connect-btn{height:56px;padding:0 24px;border-radius:28px;font-size:15px}
+.connect-btn.connected{background:var(--lime);border-color:var(--lime);color:#14110F}
+.icebreaker{display:flex;gap:8px;margin-top:12px}
+.icebreaker input{
+  flex:1;min-width:0;height:40px;padding:0 14px;border-radius:20px;
+  border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:13px;
+}
+.detail{width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px}
+
+/* live */
+.livegrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;height:100%;min-height:0}
+.stage{
+  position:relative;border-radius:24px;background:var(--card-bg);
+  border:1px solid var(--line);overflow:hidden;min-height:340px;display:flex;flex-direction:column;
+}
+.stage .vid{position:absolute;inset:0}
+.stage .vid svg{position:absolute;left:50%;transform:translateX(-50%);bottom:-48px;width:min(360px,80%);fill:var(--card-art)}
+.stage.cam-off .selfcam svg{opacity:.15}
+.selfcam{
+  position:absolute;right:16px;bottom:92px;width:140px;height:96px;border-radius:14px;
+  background:var(--surface2);border:2px solid var(--bg);overflow:hidden;z-index:2;
+}
+.selfcam svg{position:absolute;left:0;bottom:-14px;width:100%;fill:var(--card-art)}
+.overlay{
+  position:absolute;inset:0;background:rgba(20,17,15,.9);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;z-index:4;
+}
+.warn-banner{
+  position:absolute;top:0;left:0;right:0;z-index:3;padding:6px 14px;
+  background:rgba(255,122,26,.92);color:#14110F;font-size:12px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;
+}
+.keep-bar{
+  position:absolute;left:16px;right:16px;bottom:84px;z-index:3;
+  background:rgba(20,17,15,.86);border:1px solid var(--orange);border-radius:16px;
+  padding:10px 14px;display:none;align-items:center;gap:12px;flex-wrap:wrap;color:#FAF6F2;
+}
+.keep-bar.show{display:flex}
+.ctrls{
+  position:absolute;left:0;right:0;bottom:0;padding:14px;
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;z-index:2;
+  background:linear-gradient(to top,rgba(16,12,9,.88),rgba(16,12,9,0));
+}
+.tagover{position:absolute;left:14px;top:38px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;z-index:2;max-width:calc(100% - 170px)}
+.tagover span{padding:5px 10px;border-radius:12px;background:rgba(20,17,15,.82);color:#FAF6F2;font-size:12px;font-weight:600}
+.chatpanel{
+  display:flex;flex-direction:column;border-radius:24px;
+  background:var(--surface);border:1px solid var(--line);min-height:0;overflow:hidden;
+}
+.chatpanel header{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.chatlog{flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.bubble{max-width:82%;padding:9px 14px;font-size:14px;line-height:1.45;word-wrap:break-word}
+.bubble.them{align-self:flex-start;background:var(--surface2);border-radius:18px 18px 18px 6px}
+.bubble.me{align-self:flex-end;background:var(--orange);color:#14110F;font-weight:500;border-radius:18px 18px 6px 18px}
+.receipt{font-size:11px;color:var(--muted);align-self:flex-end;margin-top:-4px}
+.typing{font-size:12px;color:var(--orange);font-style:italic;padding:0 16px 6px;display:none}
+.composer{
+  margin:8px 12px 12px;height:46px;border-radius:23px;background:var(--bg);
+  border:1px solid var(--line);display:flex;align-items:center;padding:0 6px 0 12px;gap:6px;flex:0 0 auto;
+}
+.composer input{flex:1;min-width:0;height:42px;border:0;background:none;color:var(--text);font-size:14px;outline:none}
+.composer .send{width:36px;height:36px;border-radius:18px;border:0;background:var(--orange);color:#14110F;display:flex;align-items:center;justify-content:center}
+.composer .att{width:32px;height:32px;border-radius:16px;border:0;background:none;color:var(--muted);display:flex;align-items:center;justify-content:center}
+
+/* grids & cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.pcard{border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.pcard .ph{height:190px;background:var(--card-bg);position:relative;overflow:hidden}
+.pcard .ph svg{position:absolute;left:50%;transform:translateX(-50%);bottom:-30px;width:170px;fill:var(--card-art)}
+.pcard .ph.blurred svg{filter:blur(10px)}
+.pcard .bd{padding:14px;display:flex;flex-direction:column;gap:8px}
+
+/* notifications */
+.notif-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.notif-list{display:flex;flex-direction:column;gap:12px}
+.notif-item{
+  padding:14px 16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.notif-item.unread{border-color:rgba(255,122,26,.55);background:linear-gradient(90deg,var(--orange-soft),var(--surface) 45%)}
+.notif-body{flex:1;min-width:180px;display:flex;flex-direction:column;gap:4px}
+.notif-tag{padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;background:var(--surface2);color:var(--orange)}
+.notif-tag.online-tag{background:rgba(198,243,107,.16);color:var(--lime)}
+.notif-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* messages */
+.msgs{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px;height:100%;min-height:0}
+.convlist{border-radius:24px;background:var(--surface);border:1px solid var(--line);overflow-y:auto;min-height:0;display:flex;flex-direction:column}
+.row{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:44px;
+  background:none;border:0;border-bottom:1px solid var(--line);color:inherit;width:100%;text-align:left;
+}
+.row.on{background:var(--orange-soft)}
+.celeb{
+  margin:10px 14px 0;padding:10px 14px;border-radius:14px;
+  background:var(--orange-soft);border:1px solid var(--orange);
+  font-size:13px;font-weight:600;color:var(--orange);display:none;align-items:center;justify-content:space-between;
+}
+
+/* profile & forms */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat-box{padding:14px;border-radius:16px;background:var(--surface2);border:1px solid var(--line);text-align:center}
+.stat-box b{font-family:'Space Grotesk';font-size:24px;color:var(--orange);display:block}
+.trust-bar{height:8px;border-radius:4px;background:var(--surface2);overflow:hidden;margin-top:8px}
+.trust-bar i{display:block;height:100%;width:94%;background:linear-gradient(90deg,var(--orange),var(--lime))}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-size:11px;letter-spacing:.8px;color:var(--muted);font-weight:700}
+.field input,.field select,.field textarea{
+  background:var(--bg);border:1px solid var(--line);border-radius:12px;
+  color:var(--text);padding:10px 12px;font-size:14px;width:100%;
+}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:12px}
+.photo-tile{aspect-ratio:3/4;border-radius:16px;background:var(--card-bg);position:relative;overflow:hidden;border:1px solid var(--line)}
+.photo-tile svg{position:absolute;left:0;bottom:-10px;width:100%;fill:var(--card-art)}
+.photo-tile .p-order{
+  position:absolute;bottom:6px;left:6px;right:6px;display:flex;justify-content:space-between;
+}
+.photo-tile .p-order button{
+  width:24px;height:24px;border-radius:12px;border:0;background:rgba(20,17,15,.8);color:#fff;font-size:12px;
+}
+.photos .add{
+  background:none;border:1px dashed var(--muted);display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:13px;font-weight:600;aspect-ratio:3/4;border-radius:16px;
+}
+.toggle{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.toggle:last-child{border-bottom:0}
+.sw{width:46px;height:26px;border-radius:13px;border:0;background:#5C4B40;position:relative;flex:0 0 auto;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:10px;background:#fff;transition:.2s}
+.sw[aria-checked="true"]{background:var(--orange)}
+.sw[aria-checked="true"]::after{left:23px}
+.stack{display:flex;flex-direction:column;gap:18px;max-width:860px;margin:0 auto;padding-bottom:20px}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.plan{padding:22px;border-radius:22px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.plan.feat{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+.plan .amt{font-family:'Space Grotesk';font-size:32px;font-weight:700;color:var(--orange)}
+.plan ul{margin:0;padding-left:18px;font-size:13px;line-height:1.8;color:var(--muted)}
+
+/* modals */
+.modal-bg{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:50;
+  align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px);
+}
+.modal-bg.open{display:flex}
+.modal{
+  width:100%;max-width:460px;max-height:90dvh;overflow-y:auto;
+  border-radius:24px;background:var(--surface);border:1px solid var(--line);padding:22px;
+  display:flex;flex-direction:column;gap:14px;
+}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.modal-head h2{margin:0;font-family:'Space Grotesk';font-size:20px}
+
+/* toast & scrim */
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+  background:var(--orange);color:#14110F;padding:12px 20px;border-radius:20px;
+  font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:70;
+  max-width:calc(100vw - 32px);text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:25}
+.backbtn{display:none}
+
+/* mobile bottom nav */
+.bnav{
+  display:none;flex:0 0 auto;height:calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  background:var(--side);border-top:1px solid var(--line);align-items:center;justify-content:space-around;z-index:20;
+}
+.bnav-btn{
+  position:relative;flex:1;height:48px;border:0;background:none;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;
+}
+.bnav-btn.on{color:var(--orange)}
+.bnav-btn .dot{
+  position:absolute;top:4px;right:calc(50% - 18px);min-width:16px;height:16px;padding:0 4px;
+  border-radius:8px;background:var(--orange);color:#14110F;font-size:10px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+
+@media(max-width:1100px){
+  .livegrid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(320px,1fr) 290px}
+  .msgs{grid-template-columns:260px minmax(0,1fr)}
+}
+@media(max-width:880px){
+  .side{position:fixed;left:0;top:0;bottom:0;transform:translateX(-100%);transition:transform .25s ease;width:min(280px,82vw)}
+  .side.open{transform:none}
+  .scrim.show{display:block}
+  .menu{display:flex}
+  .top{padding:0 14px;height:58px}
+  .content{padding:14px}
+  .online{display:none}
+  .msgs{grid-template-columns:minmax(0,1fr)}
+  .msgs.chatopen .convlist{display:none}
+  .msgs:not(.chatopen) .chatpanel{display:none}
+  .backbtn{display:flex!important}
+  .selfcam{width:100px;height:68px;bottom:84px;right:12px}
+}
+@media(max-width:640px){
+  .bnav{display:flex}
+  .toast{bottom:calc(var(--bottom-nav-h) + 16px + env(safe-area-inset-bottom, 0px))}
+  .deck{height:min(460px,calc(100dvh - 300px));min-height:310px}
+  .cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .pcard .ph{height:150px}
+  .ctrls .round{width:44px!important;height:44px!important}
+  .ctrls .btn.pri{height:44px!important;padding:0 16px!important}
+  .notif-actions{width:100%}.notif-actions .btn{flex:1}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.5c0 5.8-7.5 10.4-7.5 10.4z"/></symbol>
+  <symbol id="i-match" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5l9 7-9 7z"/><path d="M19 5v14"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="19" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="person" viewBox="0 0 300 300"><circle cx="150" cy="105" r="58"/><path d="M30 300c6-80 50-120 120-120s114 40 120 120z"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="side" id="side" aria-label="Main navigation">
+    <div class="logo">spark <span class="plus-pill" id="planTag">FREE</span></div>
+
+    <div class="grp" data-i18n="meet">MEET</div>
+    <button class="nav on" data-nav="discover"><svg class="ico"><use href="#i-layers"/></svg><span data-i18n="discover">Discover</span></button>
+    <button class="nav" data-nav="video"><svg class="ico"><use href="#i-video"/></svg><span data-i18n="live">Live video</span><span class="live"><i></i>412</span></button>
+
+    <div class="grp" data-i18n="connections">CONNECTIONS</div>
+    <button class="nav" data-nav="notifications"><svg class="ico"><use href="#i-bell"/></svg><span data-i18n="notifications">Notifications</span><span class="badge notif-badge">4</span></button>
+    <button class="nav" data-nav="likes"><svg class="ico"><use href="#i-heart"/></svg><span data-i18n="likes">Likes you</span><span class="badge likes-badge">3</span></button>
+    <button class="nav" data-nav="matches"><svg class="ico"><use href="#i-match"/></svg><span data-i18n="matches">Matches</span></button>
+    <button class="nav" data-nav="messages"><svg class="ico"><use href="#i-chat"/></svg><span data-i18n="messages">Messages</span><span class="badge msg-badge">1</span></button>
+
+    <div class="grp" data-i18n="you">YOU</div>
+    <button class="nav" data-nav="pricing"><svg class="ico"><use href="#i-star"/></svg><span>Spark+ Plans</span></button>
+    <button class="nav" data-nav="profile"><svg class="ico"><use href="#i-user"/></svg><span data-i18n="profile">My profile</span></button>
+    <button class="nav" data-nav="safety"><svg class="ico"><use href="#i-shield"/></svg><span data-i18n="safety">Safety</span></button>
+
+    <button class="me" data-nav="profile" aria-label="Open my profile">
+      <span class="avatar" style="width:42px;height:42px"><svg viewBox="0 0 300 300"><use href="#person"/></svg></span>
+      <span style="min-width:0"><b style="font-size:14px;display:block">You, 26</b><span class="sub" style="display:flex;align-items:center;gap:5px"><svg class="ico" style="width:14px;height:14px;color:var(--sky)"><use href="#i-shield"/></svg>Verified · 94</span></span>
+    </button>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="main">
+    <header class="top">
+      <button class="icon-btn menu" id="menuBtn" aria-label="Open menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+      <h1 id="title">Discover</h1>
+      <div class="grow"></div>
+      <div class="online"><i></i>412 live</div>
+      <select class="lang-sel" id="langSel" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="hi">HI</option>
+        <option value="es">ES</option>
+      </select>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle light or dark mode"><svg class="ico"><use href="#i-sun"/></svg></button>
+      <button class="icon-btn" data-nav="notifications" aria-label="Notifications">
+        <svg class="ico"><use href="#i-bell"/></svg>
+        <span class="dot notif-badge">4</span>
+      </button>
+    </header>
+
+    <div class="content">
+      <!-- DISCOVER -->
+      <section class="view on" id="v-discover">
+        <div class="tabs" style="justify-content:center">
+          <button class="pill on" data-dtab="deck">Swipe Deck</button>
+          <button class="pill" data-dtab="online">Online Now (4)</button>
+          <button class="pill" data-dtab="filters">Filters</button>
+        </div>
+
+        <div id="dtab-deck">
+          <div class="disc">
+            <div class="deckwrap">
+              <div class="deck" id="deck"></div>
+              <div class="actions">
+                <button class="round act-lg" id="b-pass" aria-label="Pass"><svg class="ico" style="width:24px;height:24px;stroke-width:2.2"><use href="#i-x"/></svg></button>
+                <button class="round act-lg like-btn" id="b-like" aria-label="Like" aria-pressed="false"><svg class="ico" style="width:24px;height:24px"><use href="#i-heart"/></svg></button>
+                <button class="btn pri connect-btn" id="b-connect" aria-label="Connect"><svg class="ico" style="width:18px;height:18px"><use href="#i-match"/></svg><span id="connectLabel">Connect</span></button>
+              </div>
+              <form class="icebreaker" id="iceForm">
+                <input id="iceInput" placeholder="Attach an icebreaker comment..." aria-label="Icebreaker comment">
+                <button class="btn sm pri" type="submit">Send</button>
+              </form>
+            </div>
+            <aside class="detail" id="detail" aria-label="Profile details"></aside>
+          </div>
+        </div>
+
+        <div id="dtab-online" style="display:none">
+          <div class="stack" style="max-width:none">
+            <div class="sub">Available right now for an instant 1:1 video call.</div>
+            <div class="cards" id="onlineGrid"></div>
+          </div>
+        </div>
+
+        <div id="dtab-filters" style="display:none">
+          <div class="stack">
+            <div class="panel">
+              <div class="label" style="margin-bottom:14px">DISCOVERY FILTERS</div>
+              <div class="formgrid">
+                <div class="field"><label for="fltGender">GENDER (SPARK+)</label><select id="fltGender"><option>Everyone</option><option>Women</option><option>Men</option></select></div>
+                <div class="field"><label for="fltAge">AGE RANGE</label><select id="fltAge"><option>21 – 32</option><option>18 – 25</option><option>25 – 40</option></select></div>
+                <div class="field"><label for="fltDist">MAX DISTANCE</label><select id="fltDist"><option>25 km</option><option>50 km</option><option>100 km</option></select></div>
+              </div>
+              <div class="toggle"><span><b>Verified profiles only</b></span><button class="sw" role="switch" aria-checked="false" id="fltVer"></button></div>
+              <div class="toggle"><span><b>Online now only</b></span><button class="sw" role="switch" aria-checked="false" id="fltOn"></button></div>
+              <button class="btn pri" style="margin-top:12px" id="applyFilters">Apply filters</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE VIDEO -->
+      <section class="view" id="v-live">
+        <div class="livegrid" id="livegrid">
+          <div class="stage" id="stage">
+            <div class="warn-banner">AI Frame Scan Active · Screenshots are monitored &amp; prohibited</div>
+            <div class="vid"><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#person"/></svg></div>
+            <div class="tagover">
+              <span id="stLabel">Stranger · 26 · India</span>
+              <span style="background:rgba(40,60,10,.88);color:var(--lime)" id="skipCounter">Skips left today: 10</span>
+            </div>
+            <div style="position:absolute;top:40px;right:14px;z-index:2;display:flex;gap:8px;align-items:center">
+              <span style="height:34px;padding:0 12px;border-radius:17px;background:rgba(20,17,15,.82);color:#FAF6F2;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600"><i style="width:8px;height:8px;border-radius:4px;background:var(--lime)"></i><span class="timer">00:00</span></span>
+              <button class="round" style="width:38px;height:38px;border:0;background:rgba(20,17,15,.82);color:#FAF6F2" data-report aria-label="Report this person"><svg class="ico"><use href="#i-flag"/></svg></button>
+            </div>
+
+            <div class="keep-bar" id="keepBar">
+              <span style="font-size:13px;flex:1"><b>15s Mutual Keep:</b> Tap ❤ to continue (<span id="keepSec">15</span>s)</span>
+              <button class="btn sm lime" id="keepYes">❤ Keep</button>
+              <button class="btn sm pri" id="addFriendBtn" style="display:none">+ Add Friend</button>
+            </div>
+
+            <div class="selfcam"><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#person"/></svg></div>
+            <div class="ctrls">
+              <button class="round" style="width:48px;height:48px;border-color:var(--danger);color:var(--danger);background:rgba(20,17,15,.84)" id="endBtn" aria-label="End chat"><svg class="ico" style="stroke-width:2.2"><use href="#i-x"/></svg></button>
+              <button class="round" style="width:48px;height:48px;background:rgba(20,17,15,.84);color:#FAF6F2" id="micBtn" aria-label="Mute microphone"><svg class="ico"><use href="#i-mic"/></svg></button>
+              <button class="round" style="width:48px;height:48px;background:rgba(20,17,15,.84);color:#FAF6F2" id="camBtn" aria-label="Turn camera off"><svg class="ico"><use href="#i-video"/></svg></button>
+              <button class="round" style="width:48px;height:48px;background:rgba(20,17,15,.84);color:#FAF6F2" id="flipBtn" aria-label="Flip camera"><svg class="ico"><use href="#i-flip"/></svg></button>
+              <button class="round" style="width:48px;height:48px;border-color:var(--lime);color:var(--lime);background:rgba(20,17,15,.84)" data-like aria-label="Like this person"><svg class="ico" style="fill:currentColor;stroke:none"><use href="#i-heart"/></svg></button>
+              <button class="btn pri" data-next style="height:48px;border-radius:24px;padding:0 20px">Next <svg class="ico" style="width:18px;height:18px"><use href="#i-next"/></svg></button>
+            </div>
+
+            <div class="overlay" id="lobby">
+              <button class="btn pri" id="startBtn" style="height:56px;border-radius:28px;padding:0 28px;font-size:16px">
+                <svg class="ico"><use href="#i-video"/></svg>Start video chat
+              </button>
+              <button class="btn sm danger" id="cancelSpinBtn" style="display:none">Cancel spin</button>
+            </div>
+          </div>
+
+          <div class="chatpanel" id="livechat">
+            <header>
+              <span class="avatar" style="width:40px;height:40px"><svg viewBox="0 0 300 300"><use href="#person"/></svg></span>
+              <div style="flex:1;min-width:0"><b style="font-size:15px;display:block">Stranger</b><span class="sub" style="color:var(--lime)" id="chatState">Not connected</span></div>
+              <button class="round" style="width:38px;height:38px;border:0;background:none;color:var(--muted)" data-report aria-label="Report"><svg class="ico"><use href="#i-flag"/></svg></button>
+            </header>
+            <div class="chatlog" id="llog"></div>
+            <form class="composer" id="liveForm"><input aria-label="Message" placeholder="Type a message"><button class="send" aria-label="Send"><svg class="ico" style="width:18px;height:18px"><use href="#i-send"/></svg></button></form>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section class="view" id="v-notifications">
+        <div class="stack">
+          <div class="notif-head">
+            <div class="sub">Connect requests, likes, and online status updates.</div>
+            <button class="btn sm" id="markReadBtn">Mark all read</button>
+          </div>
+          <div class="notif-list" id="notifList"></div>
+        </div>
+      </section>
+
+      <!-- LIKES YOU -->
+      <section class="view" id="v-likes">
+        <div class="stack" style="max-width:none">
+          <div class="notif-head">
+            <div class="sub">People who liked you. Unlock with Spark+ to reveal photos.</div>
+            <button class="btn sm pri" id="unlockLikesBtn">Unlock Who Liked Me</button>
+          </div>
+          <div class="cards" id="likesGrid"></div>
+        </div>
+      </section>
+
+      <!-- MATCHES -->
+      <section class="view" id="v-matches">
+        <div class="stack" style="max-width:none">
+          <div class="sub">Your dating matches and Live video friends.</div>
+          <div class="cards" id="matchGrid"></div>
+        </div>
+      </section>
+
+      <!-- CHATS / MESSAGES -->
+      <section class="view" id="v-messages">
+        <div class="msgs" id="msgs">
+          <div class="convlist">
+            <div style="padding:12px;border-bottom:1px solid var(--line);display:flex;gap:8px">
+              <button class="pill on" data-ctab="all" style="flex:1">All</button>
+              <button class="pill" data-ctab="matches" style="flex:1">Matches</button>
+              <button class="pill" data-ctab="friends" style="flex:1">Friends</button>
+            </div>
+            <div id="convList"></div>
+          </div>
+          <div class="chatpanel">
+            <header>
+              <button class="round backbtn" style="width:38px;height:38px;border:0;background:none" id="dmBack" aria-label="Back"><svg class="ico"><use href="#i-back"/></svg></button>
+              <span class="avatar" style="width:38px;height:38px"><svg viewBox="0 0 300 300"><use href="#person"/></svg></span>
+              <b style="font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" id="dmName">Select a conversation</b>
+              <button class="btn sm" id="dmCall"><svg class="ico" style="width:15px;height:15px"><use href="#i-video"/></svg>Call</button>
+              <button class="round" style="width:36px;height:36px;border:0;background:none" id="dmMenuBtn" aria-label="Chat options"><svg class="ico"><use href="#i-more"/></svg></button>
+            </header>
+            <div class="celeb" id="celebBanner"><span>🎉 New Match! Break the ice with a message.</span><button class="btn sm" id="closeCeleb">Dismiss</button></div>
+            <div class="chatlog" id="dlog"></div>
+            <div class="typing" id="typingInd">Typing...</div>
+            <form class="composer" id="dmForm">
+              <button type="button" class="att" id="sendPhoto" title="Send photo">📷</button>
+              <button type="button" class="att" id="sendVideo" title="Send video">🎥</button>
+              <input aria-label="Message" placeholder="Type a message">
+              <button class="send" aria-label="Send"><svg class="ico" style="width:18px;height:18px"><use href="#i-send"/></svg></button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING / MONETIZATION -->
+      <section class="view" id="v-pricing">
+        <div class="stack">
+          <div class="notif-head">
+            <div><h2 style="margin:0;font-family:'Space Grotesk'">Upgrade to Spark+</h2><div class="sub">Unlock unlimited skips, gender filters, incognito mode &amp; more.</div></div>
+            <div style="display:flex;gap:8px"><button class="pill on" id="billMo">Monthly</button><button class="pill" id="billYr">Yearly (-35%)</button></div>
+          </div>
+          <div class="price-grid">
+            <div class="plan">
+              <div class="label">FREE</div>
+              <div class="amt">₹0</div>
+              <ul><li>10 daily Live skips</li><li>Standard Discover deck</li><li>Basic matches &amp; chat</li></ul>
+              <button class="btn" disabled>Current plan</button>
+            </div>
+            <div class="plan feat">
+              <div class="label" style="color:var(--orange)">SPARK+ PREMIUM</div>
+              <div class="amt" id="plusPrice">₹499<span style="font-size:14px;color:var(--muted)">/mo</span></div>
+              <ul><li>Unlimited Live skips</li><li>Gender &amp; region filter unlock</li><li>Who Liked Me unblurred</li><li>Incognito mode</li></ul>
+              <button class="btn pri" id="buyPlusBtn">Subscribe (Apple / Google / Stripe)</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="label" style="margin-bottom:12px">CONSUMABLES</div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <button class="btn" data-toast="Purchased 5 Roses Pack (₹199)">🌹 5 Roses Pack — ₹199</button>
+              <button class="btn" data-toast="Priority Queue Boost activated for 30m!">⚡ Priority Boost — ₹149</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE ("ME") + SETTINGS -->
+      <section class="view" id="v-profile">
+        <div class="stack">
+          <div class="panel" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+            <span class="avatar" style="width:84px;height:84px;border:2px solid var(--orange)"><svg viewBox="0 0 300 300"><use href="#person"/></svg></span>
+            <div style="flex:1;min-width:180px">
+              <div style="font-family:'Space Grotesk';font-size:24px;font-weight:700">You, 26 <span style="color:var(--sky);font-size:16px">✓</span></div>
+              <div class="sub">Mumbai · Selfie Verified</div>
+            </div>
+            <button class="btn" id="previewProfileBtn">Preview</button>
+            <button class="btn pri" data-toast="Profile saved">Save</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box"><b id="statMatches">4</b><span class="sub">Matches</span></div>
+            <div class="stat-box"><b id="statFriends">2</b><span class="sub">Live Friends</span></div>
+            <div class="stat-box"><b>18</b><span class="sub">Calls Completed</span></div>
+          </div>
+
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="label">TRUST SCORE</span><b style="color:var(--lime)">94 / 100</b>
+            </div>
+            <div class="trust-bar"><i></i></div>
+            <div class="sub" style="margin-top:6px">High trust unlocks faster Live matching.</div>
+          </div>
+
+          <div class="panel">
+            <div class="label" style="margin-bottom:12px">PHOTOS (TAP ARROWS TO REORDER PRIMARY)</div>
+            <div class="photos" id="photoGrid"></div>
+          </div>
+
+          <div class="panel">
+            <div class="formgrid">
+              <div class="field"><label for="f1">NAME</label><input id="f1" value="You"></div>
+              <div class="field"><label for="f2">AGE</label><input id="f2" value="26" inputmode="numeric"></div>
+              <div class="field"><label for="f3">CITY</label><input id="f3" value="Mumbai"></div>
+              <div class="field"><label for="f4">PROMPT</label><input id="f4" value="Best weekend plan: Road trip + street food"></div>
+              <div class="field" style="grid-column:1/-1"><label for="f5">ABOUT ME</label><textarea id="f5" rows="2">Building cool things and exploring good coffee spots.</textarea></div>
+            </div>
+          </div>
+
+          <!-- SETTINGS INSIDE PROFILE -->
+          <div class="panel" style="padding:14px 18px 8px" id="toggles">
+            <div class="label" style="margin-bottom:4px">SETTINGS &amp; PRIVACY</div>
+            <div class="toggle"><span><b>Incognito mode (Spark+)</b><br><span class="sub">Only visible to people you like</span></span><button class="sw" role="switch" aria-checked="false"></button></div>
+            <div class="toggle"><span><b>Read receipts</b><br><span class="sub">Show ✓✓ when you read messages</span></span><button class="sw" role="switch" aria-checked="true" id="readReceiptSw"></button></div>
+            <div class="toggle"><span><b>Push notifications</b><br><span class="sub">Matches, messages &amp; mutual keeps</span></span><button class="sw" role="switch" aria-checked="true"></button></div>
+            <div class="toggle"><span><b>Weekly email digest</b><br><span class="sub">Activity summary every Sunday</span></span><button class="sw" role="switch" aria-checked="false"></button></div>
+          </div>
+
+          <div class="panel" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+            <div><b>Subscription</b><div class="sub" id="subStatus">Free Plan · Upgrade anytime</div></div>
+            <button class="btn sm pri" data-nav="pricing">Manage plan</button>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn" id="openAuthBtn2">Login / Onboarding Demo</button>
+            <button class="btn danger" id="delAccBtn">Delete account (GDPR)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SAFETY CENTER -->
+      <section class="view" id="v-safety">
+        <div class="stack">
+          <div class="panel" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+            <svg class="ico" style="width:34px;height:34px;color:var(--sky)"><use href="#i-shield"/></svg>
+            <div style="flex:1;min-width:180px"><b>Selfie Verified</b><div class="sub">Liveness check passed · Blue checkmark active</div></div>
+            <button class="btn sm" id="openAuthBtn">Re-verify / Onboarding</button>
+          </div>
+          <div class="panel">
+            <div class="label" style="margin-bottom:8px">BLOCKED USERS</div>
+            <div id="blockedList" class="sub">You have not blocked anyone.</div>
+          </div>
+          <div class="panel">
+            <div class="label" style="margin-bottom:8px">REPORT HISTORY</div>
+            <div id="reportHistory" class="sub">No reports submitted.</div>
+          </div>
+          <div class="panel">
+            <div class="label" style="margin-bottom:8px">HELP &amp; FAQ</div>
+            <details style="margin-bottom:8px"><summary style="cursor:pointer;font-weight:600;font-size:14px">How does 15-second mutual keep work?</summary><p class="sub">During a Live video call, both users tap ❤ within 15 seconds to continue and unlock Add Friend.</p></details>
+            <details><summary style="cursor:pointer;font-weight:600;font-size:14px">How does AI frame scan protect me?</summary><p class="sub">Frames are scanned automatically and NSFW streams are disconnected immediately.</p></details>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="bnav" aria-label="Mobile quick navigation">
+      <button class="bnav-btn on" data-nav="discover"><svg class="ico"><use href="#i-layers"/></svg>Discover</button>
+      <button class="bnav-btn" data-nav="video"><svg class="ico"><use href="#i-video"/></svg>Live</button>
+      <button class="bnav-btn" data-nav="likes"><svg class="ico"><use href="#i-heart"/></svg>Likes<span class="dot likes-badge">3</span></button>
+      <button class="bnav-btn" data-nav="messages"><svg class="ico"><use href="#i-chat"/></svg>Chat<span class="dot msg-badge">1</span></button>
+      <button class="bnav-btn" data-nav="profile"><svg class="ico"><use href="#i-user"/></svg>Me</button>
+    </nav>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-bg" id="authModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-head"><h2 id="authTitle">Sign Up &amp; Verification</h2><button class="round" style="width:34px;height:34px" data-close="authModal"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="field"><label>PHONE OR EMAIL</label><input placeholder="+91 98765 43210"></div>
+    <div class="field"><label>OTP CODE</label><input placeholder="Enter 6-digit OTP (demo: 123456)"></div>
+    <label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" checked> I confirm I am 18+ years old (Mandatory)</label>
+    <button class="btn" data-toast="Selfie liveness passed! Blue checkmark granted ✓">📸 Run Selfie Liveness Check</button>
+    <div style="display:flex;gap:8px">
+      <button class="btn pri" style="flex:1" id="finishAuth">Continue</button>
+      <button class="btn sm" data-toast="Password reset link sent!">Forgot password?</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="reportModal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h2>Report User</h2><button class="round" style="width:34px;height:34px" data-close="reportModal"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="field"><label>REASON</label><select id="repReason"><option>NSFW / Nudity</option><option>Harassment or hate</option><option>Fake profile / Spam</option><option>Underage user</option></select></div>
+    <div class="field"><label>DETAILS / EVIDENCE</label><textarea id="repNote" rows="3" placeholder="Optional context..."></textarea></div>
+    <button class="btn pri" id="submitReport">Submit Report</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="previewModal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h2>Profile Preview</h2><button class="round" style="width:34px;height:34px" data-close="previewModal"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="panel" style="text-align:center">
+      <span class="avatar" style="width:96px;height:96px;margin:0 auto 10px;border:2px solid var(--orange)"><svg viewBox="0 0 300 300"><use href="#person"/></svg></span>
+      <div style="font-family:'Space Grotesk';font-size:22px;font-weight:700" id="prevName">You, 26 ✓</div>
+      <div class="sub" id="prevBio" style="margin-top:6px"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('show')},2200)}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var PERSON='<svg viewBox="0 0 300 300" aria-hidden="true"><use href="#person"/></svg>';
+
+  var state={isPlus:false,skips:10,readReceipts:true,blocked:[],reports:[],reportTarget:'User',chatFilter:'all'};
+  var profiles=[
+    {n:'Aanya',a:24,d:'Designer · 2 km away',p:'My ideal Sunday',pa:'Filter coffee + indie playlist',b:'Weekend trekker and playlist maker. Looking for someone who can pick a good chai spot.',photos:['Photo 1','Photo 2','Photo 3'],pi:0,liked:false,connected:false,online:true},
+    {n:'Rohan',a:27,d:'Photographer · 5 km away',p:'Two truths & a lie',pa:'Climbed Everest base camp, hates ramen, owns 6 lenses',b:'Early mornings, long rides, and way too many camera lenses.',photos:['Photo 1','Photo 2'],pi:0,liked:false,connected:false,online:true},
+    {n:'Meera',a:25,d:'Engineer · 3 km away',p:'Ask me about',pa:'My last solo trek in Himachal',b:'Reads on the train, hikes on weekends.',photos:['Photo 1','Photo 2','Photo 3'],pi:0,liked:false,connected:false,online:false},
+    {n:'Kabir',a:28,d:'Chef · 8 km away',p:'Way to my heart',pa:'Bring dessert and I will cook dinner',b:'Cooking, jazz, and dogs.',photos:['Photo 1','Photo 2'],pi:0,liked:false,connected:false,online:true}
+  ];
+  var likes=[{n:'Isha',a:25,d:'Writer · 4 km'},{n:'Dev',a:29,d:'Musician · 6 km'},{n:'Zoya',a:26,d:'Doctor · 2 km'}];
+  var matches=[{n:'Meera',live:1},{n:'Aanya'},{n:'Rohan'},{n:'Kabir',live:1}];
+  var convs={
+    Meera:{type:'friends',unread:1,fresh:true,msgs:[['them','That indie gig sounds amazing, which band?']]},
+    Aanya:{type:'matches',msgs:[['me','Coffee this weekend?']]},
+    Rohan:{type:'matches',msgs:[['them','Haha yes, ramen place near Bandra']]},
+    Kabir:{type:'friends',msgs:[['them','Send the trek photos!']]}
+  };
+  var notifs=[
+    {id:1,type:'request',n:'Riya',text:'sent you a connect request.',time:'2m ago',online:true,unread:true,accepted:false},
+    {id:2,type:'like',n:'Isha',text:'liked your profile.',time:'8m ago',online:true,unread:true},
+    {id:3,type:'online',n:'Meera',text:'is online now.',time:'Just now',online:true,unread:true},
+    {id:4,type:'request',n:'Arjun',text:'sent you a connect request.',time:'25m ago',online:false,unread:true,accepted:false}
+  ];
+  var myPhotos=['Primary Photo','Travel Shot','Coffee Time'];
+
+  /* ---------- i18n & Theme ---------- */
+  var dict={
+    en:{meet:'MEET',discover:'Discover',live:'Live video',connections:'CONNECTIONS',notifications:'Notifications',likes:'Likes you',matches:'Matches',messages:'Messages',you:'YOU',profile:'My profile',safety:'Safety'},
+    hi:{meet:'मिलें',discover:'खोजें',live:'लाइव वीडियो',connections:'कनेक्शन',notifications:'सूचनाएं',likes:'आपको पसंद किया',matches:'मैच',messages:'संदेश',you:'आप',profile:'मेरी प्रोफ़ाइल',safety:'सुरक्षा'},
+    es:{meet:'CONOCER',discover:'Descubrir',live:'Video en vivo',connections:'CONEXIONES',notifications:'Notificaciones',likes:'Te dieron like',matches:'Matches',messages:'Mensajes',you:'TÚ',profile:'Mi perfil',safety:'Seguridad'}
+  };
+  $('#langSel').addEventListener('change',function(e){
+    var d=dict[e.target.value]||dict.en;
+    $$('[data-i18n]').forEach(function(el){if(d[el.dataset.i18n])el.textContent=d[el.dataset.i18n]});
+    toast('Language switched to '+e.target.value.toUpperCase());
+  });
+  $('#themeBtn').addEventListener('click',function(){
+    var root=document.documentElement;
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    toast(next==='light'?'Light mode enabled':'Dark mode enabled');
+  });
+
+  /* ---------- Navigation ---------- */
+  var titles={discover:'Discover',video:'Live video',notifications:'Notifications',likes:'Likes you',matches:'Matches',messages:'Messages',pricing:'Spark+ Plans',profile:'My profile',safety:'Safety Center'};
+  var current='discover',connected=false,timer=null,keepTimer=null,secs=0,si=0,activeConv=null;
+
+  function nav(id){
+    current=id;
+    var view=id==='video'?'live':id;
+    $$('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-'+view)});
+    $$('.nav, .bnav-btn').forEach(function(n){n.classList.toggle('on',n.dataset.nav===id)});
+    $('#title').textContent=titles[id]||id;
+    $('#side').classList.remove('open');$('#scrim').classList.remove('show');
+    if(view==='live')setupLive();else stopLive();
+    if(id==='messages'&&!activeConv&&window.innerWidth>880)openConv('Meera');
+    $('.content').scrollTop=0;
+  }
+  $$('[data-nav]').forEach(function(b){b.addEventListener('click',function(){nav(b.dataset.nav)})});
+  $('#menuBtn').addEventListener('click',function(){$('#side').classList.add('open');$('#scrim').classList.add('show')});
+  $('#scrim').addEventListener('click',function(){$('#side').classList.remove('open');$('#scrim').classList.remove('show')});
+  $$('[data-toast]').forEach(function(b){b.addEventListener('click',function(){toast(b.dataset.toast)})});
+  $$('[data-close]').forEach(function(b){b.addEventListener('click',function(){$('#'+b.dataset.close).classList.remove('open')})});
+  $$('.sw').forEach(function(s){s.addEventListener('click',function(){
+    var v=s.getAttribute('aria-checked')!=='true';
+    s.setAttribute('aria-checked',String(v));
+    if(s.id==='readReceiptSw')state.readReceipts=v;
+    toast('Saved');
+  })});
+
+  /* ---------- Modals ---------- */
+  function openReport(name){state.reportTarget=name||'User';$('#reportModal').classList.add('open')}
+  $('#openAuthBtn').addEventListener('click',function(){$('#authModal').classList.add('open')});
+  $('#openAuthBtn2').addEventListener('click',function(){$('#authModal').classList.add('open')});
+  $('#finishAuth').addEventListener('click',function(){$('#authModal').classList.remove('open');toast('Signed in & verified ✓')});
+  $('#delAccBtn').addEventListener('click',function(){if(confirm('Permanently delete your account and all GDPR data?'))toast('Account deletion scheduled (demo)')});
+  $('#submitReport').addEventListener('click',function(){
+    var r=$('#repReason').value;
+    state.reports.unshift(state.reportTarget+' — '+r);
+    $('#reportHistory').innerHTML=state.reports.map(function(x){return '<div>• '+esc(x)+'</div>'}).join('');
+    $('#reportModal').classList.remove('open');
+    $('#repNote').value='';
+    toast('Report submitted for '+state.reportTarget);
+  });
+  $('#previewProfileBtn').addEventListener('click',function(){
+    $('#prevName').textContent=$('#f1').value+', '+$('#f2').value+' ✓';
+    $('#prevBio').textContent=$('#f5').value;
+    $('#previewModal').classList.add('open');
+  });
+
+  function blockUser(name){
+    if(!state.blocked.includes(name))state.blocked.push(name);
+    profiles=profiles.filter(function(p){return p.n!==name});
+    matches=matches.filter(function(m){return m.n!==name});
+    delete convs[name];
+    drawBlocked();renderDeck();drawMatches();drawConvs();
+    toast('Blocked '+name+' across all modes');
+  }
+  function drawBlocked(){
+    $('#blockedList').innerHTML=state.blocked.length
+      ?state.blocked.map(function(u){return '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0"><span>'+esc(u)+'</span><button class="btn sm" data-unblock="'+esc(u)+'">Unblock</button></div>'}).join('')
+      :'You have not blocked anyone.';
+    $$('[data-unblock]').forEach(function(b){b.addEventListener('click',function(){
+      state.blocked=state.blocked.filter(function(x){return x!==b.dataset.unblock});
+      drawBlocked();toast('Unblocked '+b.dataset.unblock);
+    })});
+  }
+
+  /* ---------- Profile Photo Reorder ---------- */
+  function drawPhotos(){
+    $('#photoGrid').innerHTML=myPhotos.map(function(lbl,i){
+      return '<div class="photo-tile">'+PERSON+
+        '<span style="position:absolute;top:6px;left:6px;font-size:10px;padding:2px 6px;border-radius:8px;background:rgba(20,17,15,.8);color:#fff">'+(i===0?'Primary':lbl)+'</span>'+
+        '<div class="p-order"><button data-pmv="'+i+',-1" aria-label="Move left">‹</button><button data-pmv="'+i+',1" aria-label="Move right">›</button></div>'+
+      '</div>';
+    }).join('')+'<button class="add" data-toast="Photo uploader opened">+ Add</button>';
+    $$('[data-pmv]').forEach(function(b){b.addEventListener('click',function(){
+      var p=b.dataset.pmv.split(','), i=+p[0], d=+p[1], j=i+d;
+      if(j<0||j>=myPhotos.length)return;
+      var tmp=myPhotos[i];myPhotos[i]=myPhotos[j];myPhotos[j]=tmp;
+      drawPhotos();toast('Photo order updated');
+    })});
+  }
+  drawPhotos();
+
+  /* ---------- Discover Tabs & Deck ---------- */
+  $$('[data-dtab]').forEach(function(b){b.addEventListener('click',function(){
+    $$('[data-dtab]').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    ['deck','online','filters'].forEach(function(t){$('#dtab-'+t).style.display=b.dataset.dtab===t?'block':'none'});
+  })});
+  $('#applyFilters').addEventListener('click',function(){
+    if($('#fltGender').value!=='Everyone'&&!state.isPlus){toast('Gender filter requires Spark+');nav('pricing');return}
+    toast('Filters applied');
+    $('[data-dtab="deck"]').click();
+  });
+
+  function drawOnline(){
+    $('#onlineGrid').innerHTML=profiles.filter(function(p){return p.online}).map(function(p){
+      return pcard(p.n+', '+p.a,'Online now · '+p.d,'<button class="btn sm pri" data-instvid="'+esc(p.n)+'">Instant Video</button>');
+    }).join('');
+    $$('[data-instvid]').forEach(function(b){b.addEventListener('click',function(){nav('video');begin()})});
+  }
+
+  var idx=0;
+  function cardHTML(p){
+    var bars=p.photos.map(function(_,i){return '<i style="flex:1;height:3px;border-radius:2px;background:'+(i===p.pi?'#FAF6F2':'rgba(250,246,242,.35)')+'"></i>'}).join('');
+    return '<svg class="art" viewBox="0 0 300 300" aria-hidden="true"><use href="#person"/></svg>'+
+    '<div style="position:absolute;top:12px;left:14px;right:14px;display:flex;gap:6px;z-index:3">'+bars+'</div>'+
+    '<button class="card-menu-btn" data-cmenu aria-label="Report or block"><svg class="ico" style="width:18px;height:18px"><use href="#i-more"/></svg></button>'+
+    '<div class="photo-tap left" data-ptap="-1"></div><div class="photo-tap right" data-ptap="1"></div>'+
+    '<div class="stamp like">LIKE</div><div class="stamp nope">PASS</div>'+
+    '<div class="info"><div class="name">'+esc(p.n)+', '+p.a+' <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#6FD6FF"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#14110F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'+
+    '<div style="font-size:13px;color:#E8DDD4;margin-top:2px">'+esc(p.d)+' · '+esc(p.photos[p.pi])+'</div>'+
+    '<div class="prompt-box"><small>'+esc(p.p)+'</small>'+esc(p.pa)+'</div></div>';
+  }
+  function syncActions(){
+    var p=profiles[idx];
+    $('#b-like').disabled=!p;$('#b-connect').disabled=!p;$('#b-pass').disabled=!p;
+    $('#b-like').classList.toggle('liked',!!(p&&p.liked));
+    $('#b-connect').classList.toggle('connected',!!(p&&p.connected));
+    $('#connectLabel').textContent=(p&&p.connected)?'Connected':'Connect';
+  }
+  function renderDetail(){
+    var p=profiles[idx];
+    if(!p){$('#detail').innerHTML='<div class="panel"><b>You are all caught up</b><div class="sub" style="margin:8px 0 12px">Try Live video instead.</div><button class="btn pri" data-nav="video">Go live</button></div>';$('#detail [data-nav]').addEventListener('click',function(){nav('video')});return}
+    $('#detail').innerHTML='<div class="panel"><div class="label" style="margin-bottom:8px">ABOUT</div><div style="font-size:14px;line-height:1.6">'+esc(p.b)+'</div></div>'+
+    '<div class="panel" style="display:flex;gap:10px;align-items:center"><svg class="ico" style="color:var(--sky)"><use href="#i-shield"/></svg><span class="sub">Selfie verified</span><button class="btn sm" style="margin-left:auto" id="detRep">Report</button><button class="btn sm danger" id="detBlk">Block</button></div>';
+    $('#detRep').addEventListener('click',function(){openReport(p.n)});
+    $('#detBlk').addEventListener('click',function(){blockUser(p.n)});
+  }
+  function renderDeck(){
+    var deck=$('#deck');deck.innerHTML='';
+    if(idx<profiles.length){
+      if(profiles[idx+1]){var b=document.createElement('div');b.className='card back';b.innerHTML=cardHTML(profiles[idx+1]);deck.appendChild(b)}
+      var c=document.createElement('div');c.className='card';c.innerHTML=cardHTML(profiles[idx]);deck.appendChild(c);
+      $$('[data-ptap]',c).forEach(function(t){t.addEventListener('click',function(e){
+        e.stopPropagation();
+        var p=profiles[idx];p.pi=(p.pi+(+t.dataset.ptap)+p.photos.length)%p.photos.length;renderDeck();
+      })});
+      $('[data-cmenu]',c).addEventListener('click',function(e){e.stopPropagation();openReport(profiles[idx].n)});
+      drag(c);
+    }else{
+      deck.innerHTML='<div style="height:100%;border-radius:28px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font-family:\'Space Grotesk\';font-size:20px;font-weight:700">No more profiles nearby</div>';
+    }
+    renderDetail();syncActions();drawOnline();
+  }
+  function fling(dir){
+    var c=$('#deck .card:not(.back)');if(!c)return;
+    var back=$('#deck .card.back');
+    c.classList.remove('dragging');
+    c.style.transition='transform .3s ease-out, opacity .28s ease-out';
+    c.style.transform='translateX('+(dir*(window.innerWidth+200))+'px) rotate('+(dir*22)+'deg)';
+    c.style.opacity='0';
+    if(back){back.style.transition='transform .28s ease, opacity .28s ease';back.style.transform='scale(1) translateY(0)';back.style.opacity='1'}
+    setTimeout(function(){idx++;renderDeck()},260);
+  }
+  function drag(c){
+    var sx=0,sy=0,dx=0,dy=0,on=false;
+    var likeStamp=$('.like',c), nopeStamp=$('.nope',c);
+    function resetCard(){on=false;c.classList.remove('dragging','like-glow','pass-glow');c.style.transform='';likeStamp.style.opacity=0;nopeStamp.style.opacity=0;dx=0;dy=0}
+    c.addEventListener('pointerdown',function(e){if(e.target.closest('button'))return;on=true;sx=e.clientX;sy=e.clientY;c.classList.add('dragging')});
+    c.addEventListener('pointermove',function(e){
+      if(!on)return;dx=e.clientX-sx;dy=(e.clientY-sy)*0.2;
+      if(Math.abs(dx)<8)return;
+      var ratio=Math.min(1,Math.abs(dx)/110);
+      c.style.transform='translate3d('+dx+'px,'+dy+'px,0) rotate('+(dx/18)+'deg)';
+      likeStamp.style.opacity=dx>12?ratio:0;nopeStamp.style.opacity=dx<-12?ratio:0;
+      c.classList.toggle('like-glow',dx>25);c.classList.toggle('pass-glow',dx<-25);
+    });
+    c.addEventListener('pointerup',function(){if(!on)return;if(dx>85)fling(1);else if(dx<-85)fling(-1);else resetCard()});
+    c.addEventListener('pointercancel',resetCard);
+  }
+  $('#b-like').addEventListener('click',function(){var p=profiles[idx];if(!p)return;p.liked=!p.liked;syncActions();toast(p.liked?'Liked '+p.n:'Removed like')});
+  $('#b-pass').addEventListener('click',function(){fling(-1)});
+  $('#b-connect').addEventListener('click',function(){
+    var p=profiles[idx];if(!p)return;
+    if(!p.connected){p.connected=true;if(!matches.some(function(m){return m.n===p.n}))addMatch(p.n);syncActions();toast('Connected with '+p.n+'!')}
+    else{activeConv=p.n;nav('messages');openConv(p.n)}
+  });
+  $('#iceForm').addEventListener('submit',function(e){
+    e.preventDefault();var v=$('#iceInput').value.trim(), p=profiles[idx];
+    if(!v||!p)return;
+    p.liked=true;syncActions();$('#iceInput').value='';
+    toast('Sent icebreaker to '+p.n+': "'+v+'"');
+  });
+
+  /* ---------- Live Video ---------- */
+  var strangers=[['Stranger · 26 · India','hey! nice to meet you'],['Stranger · 24 · India','hello! what music are you into?'],['Stranger · 29 · India','hi! first time on Spark?']];
+  function addBubble(logId,cls,txt){var l=$('#'+logId),b=document.createElement('div');b.className='bubble '+cls;b.textContent=txt;l.appendChild(b);l.scrollTop=l.scrollHeight}
+  function setupLive(){
+    stopLive();
+    $('#lobby').style.display='flex';$('#startBtn').style.display='inline-flex';$('#cancelSpinBtn').style.display='none';
+    $('#keepBar').classList.remove('show');
+    $('#llog').innerHTML='<div class="sub" style="margin:auto">Start a video chat to talk here.</div>';
+    $('#chatState').textContent='Not connected';
+    $('#skipCounter').textContent=state.isPlus?'Skips: Unlimited':'Skips left today: '+state.skips;
+  }
+  function begin(){
+    $('#startBtn').style.display='none';$('#cancelSpinBtn').style.display='inline-flex';
+    $('#chatState').textContent='Spinning queue...';
+    clearTimeout(begin.h);
+    begin.h=setTimeout(function(){
+      connected=true;
+      var s=strangers[si%strangers.length];
+      $('#lobby').style.display='none';$('#stLabel').textContent=s[0];
+      $('#llog').innerHTML='<div class="sub" style="text-align:center">Connected! Say hi.</div>';
+      $('#chatState').textContent='Connected · WebRTC P2P';
+      setTimeout(function(){if(connected)addBubble('llog','them',s[1])},600);
+      secs=0;$$('.timer').forEach(function(t){t.textContent='00:00'});clearInterval(timer);
+      timer=setInterval(function(){secs++;var m=('0'+Math.floor(secs/60)).slice(-2),x=('0'+secs%60).slice(-2);$$('.timer').forEach(function(t){t.textContent=m+':'+x})},1000);
+      var ks=15;$('#keepSec').textContent=ks;$('#keepYes').style.display='inline-flex';$('#addFriendBtn').style.display='none';$('#keepBar').classList.add('show');
+      clearInterval(keepTimer);
+      keepTimer=setInterval(function(){ks--;$('#keepSec').textContent=ks;if(ks<=0){clearInterval(keepTimer);$('#keepBar').classList.remove('show')}},1000);
+    },800);
+  }
+  function stopLive(){connected=false;clearTimeout(begin.h);clearInterval(timer);clearInterval(keepTimer)}
+  $('#startBtn').addEventListener('click',begin);
+  $('#cancelSpinBtn').addEventListener('click',function(){setupLive();toast('Left queue')});
+  $('#endBtn').addEventListener('click',setupLive);
+  $('#micBtn').addEventListener('click',function(){toast('Microphone toggled')});
+  $('#camBtn').addEventListener('click',function(){$('#stage').classList.toggle('cam-off');toast('Camera toggled')});
+  $('#flipBtn').addEventListener('click',function(){toast('Flipped front/back camera')});
+  $('#keepYes').addEventListener('click',function(){clearInterval(keepTimer);$('#keepYes').style.display='none';$('#addFriendBtn').style.display='inline-flex';toast('Mutual Keep! Call extended ❤')});
+  $('#addFriendBtn').addEventListener('click',function(){addMatch('Stranger',1);$('#keepBar').classList.remove('show');toast('Added to Live Friends!')});
+  $$('[data-next]').forEach(function(b){b.addEventListener('click',function(){
+    if(!state.isPlus){if(state.skips<=0){toast('Daily skip limit reached! Upgrade to Spark+');nav('pricing');return}state.skips--;$('#skipCounter').textContent='Skips left today: '+state.skips}
+    si++;begin();
+  })});
+  $$('[data-like]').forEach(function(b){b.addEventListener('click',function(){if(connected)toast('Liked! Waiting for mutual keep.')})});
+  $$('[data-report]').forEach(function(b){b.addEventListener('click',function(){openReport('Live Stranger')})});
+  $('#liveForm').addEventListener('submit',function(e){e.preventDefault();var i=$('input',e.target),v=i.value.trim();if(!v||!connected)return;addBubble('llog','me',v);i.value='';setTimeout(function(){if(connected)addBubble('llog','them','haha nice!')},900)});
+
+  /* ---------- Pricing ---------- */
+  $('#billMo').addEventListener('click',function(){$('#billMo').classList.add('on');$('#billYr').classList.remove('on');$('#plusPrice').innerHTML='₹499<span style="font-size:14px;color:var(--muted)">/mo</span>'});
+  $('#billYr').addEventListener('click',function(){$('#billYr').classList.add('on');$('#billMo').classList.remove('on');$('#plusPrice').innerHTML='₹325<span style="font-size:14px;color:var(--muted)">/mo</span>'});
+  $('#buyPlusBtn').addEventListener('click',function(){
+    state.isPlus=true;$('#planTag').textContent='SPARK+';$('#subStatus').textContent='Spark+ Active · Renews monthly';
+    drawLikes();toast('Welcome to Spark+! All features unlocked.');
+  });
+
+  /* ---------- Likes, Matches, Notifications, Messages ---------- */
+  function pcard(n,sub,extra,blur){return '<div class="pcard"><div class="ph'+(blur?' blurred':'')+'">'+PERSON+'</div><div class="bd"><div><b style="font-size:15px">'+esc(n)+'</b><div class="sub">'+esc(sub)+'</div></div>'+extra+'</div></div>'}
+  $('#unlockLikesBtn').addEventListener('click',function(){if(!state.isPlus){nav('pricing');toast('Upgrade to Spark+ to unblur Who Liked Me')}else toast('Already unlocked!')});
+  function drawLikes(){
+    $$('.likes-badge').forEach(function(el){el.style.display=likes.length?'flex':'none';el.textContent=likes.length});
+    $('#likesGrid').innerHTML=likes.map(function(p,i){
+      var reqBtn=p.reqSent?'<button class="btn sm lime" disabled style="width:100%">Request sent</button>':'<button class="btn sm" data-req="'+i+'" style="width:100%;border-color:var(--orange);color:var(--orange)">Send connect request</button>';
+      return pcard(p.n+', '+p.a,p.d,'<div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:8px"><button class="btn sm" data-pass="'+i+'" style="flex:1">Pass</button><button class="btn sm pri" data-back="'+i+'" style="flex:1">Like back</button></div>'+reqBtn+'</div>',!state.isPlus);
+    }).join('')||'<div class="sub">No new likes right now.</div>';
+    $$('[data-back]').forEach(function(b){b.addEventListener('click',function(){var p=likes.splice(+b.dataset.back,1)[0];addMatch(p.n);toast('Matched with '+p.n+'!');drawLikes()})});
+    $$('[data-pass]').forEach(function(b){b.addEventListener('click',function(){likes.splice(+b.dataset.pass,1);drawLikes()})});
+    $$('[data-req]').forEach(function(b){b.addEventListener('click',function(){likes[+b.dataset.req].reqSent=true;toast('Connect request sent!');drawLikes()})});
+  }
+  function addMatch(n,live){
+    if(!matches.some(function(m){return m.n===n}))matches.unshift({n:n,live:live});
+    if(!convs[n])convs[n]={type:live?'friends':'matches',fresh:true,msgs:[]};
+    $('#statMatches').textContent=matches.length;
+    $('#statFriends').textContent=matches.filter(function(m){return m.live}).length;
+    drawMatches();drawConvs();
+  }
+  function drawMatches(){
+    $('#matchGrid').innerHTML=matches.map(function(m){return pcard(m.n,m.live?'Live Friend':'Dating Match','<button class="btn sm pri" data-dm="'+esc(m.n)+'">Message</button>')}).join('');
+    $$('[data-dm]').forEach(function(b){b.addEventListener('click',function(){activeConv=b.dataset.dm;nav('messages');openConv(activeConv)})});
+  }
+  function drawNotifs(){
+    var unread=notifs.filter(function(x){return x.unread}).length;
+    $$('.notif-badge').forEach(function(el){el.style.display=unread?'flex':'none';el.textContent=unread});
+    $('#notifList').innerHTML=notifs.map(function(n,i){
+      var tag=n.type==='request'?'<span class="notif-tag">Connect request</span>':(n.type==='like'?'<span class="notif-tag">Likes you</span>':'<span class="notif-tag online-tag">Online now</span>');
+      var act=n.type==='request'?(n.accepted?'<button class="btn sm lime" data-nchat="'+i+'">Message</button>':'<button class="btn sm" data-ndec="'+i+'">Decline</button><button class="btn sm pri" data-nacc="'+i+'">Accept</button>'):(n.type==='like'?'<button class="btn sm pri" data-nlike="'+i+'">View</button>':'<button class="btn sm pri" data-nchat="'+i+'">Say hi</button>');
+      return '<div class="notif-item'+(n.unread?' unread':'')+'"><div class="av-wrap"><span class="avatar" style="width:46px;height:46px">'+PERSON+'</span>'+(n.online?'<span class="online-dot"></span>':'')+'</div><div class="notif-body"><div><b>'+esc(n.n)+'</b> '+esc(n.text)+'</div><div class="sub" style="display:flex;gap:8px;align-items:center">'+tag+'<span>'+esc(n.time)+'</span></div></div><div class="notif-actions">'+act+'</div></div>';
+    }).join('');
+    $$('[data-nacc]').forEach(function(b){b.addEventListener('click',function(){var x=notifs[+b.dataset.nacc];x.accepted=true;x.unread=false;x.text='connect request accepted!';addMatch(x.n);toast('Connected with '+x.n);drawNotifs()})});
+    $$('[data-ndec]').forEach(function(b){b.addEventListener('click',function(){notifs.splice(+b.dataset.ndec,1);drawNotifs()})});
+    $$('[data-nlike]').forEach(function(b){b.addEventListener('click',function(){notifs[+b.dataset.nlike].unread=false;drawNotifs();nav('likes')})});
+    $$('[data-nchat]').forEach(function(b){b.addEventListener('click',function(){var x=notifs[+b.dataset.nchat];x.unread=false;if(!convs[x.n])convs[x.n]={type:'matches',msgs:[]};drawNotifs();nav('messages');openConv(x.n)})});
+  }
+  $('#markReadBtn').addEventListener('click',function(){notifs.forEach(function(n){n.unread=false});drawNotifs();toast('All marked read')});
+
+  $$('[data-ctab]').forEach(function(b){b.addEventListener('click',function(){
+    $$('[data-ctab]').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');state.chatFilter=b.dataset.ctab;drawConvs();
+  })});
+  function drawConvs(){
+    var total=0;
+    var keys=Object.keys(convs).filter(function(n){return state.chatFilter==='all'||convs[n].type===state.chatFilter});
+    $('#convList').innerHTML=keys.map(function(n){
+      var c=convs[n],last=c.msgs.length?c.msgs[c.msgs.length-1]:['them','New match! Say hi.'];total+=c.unread?1:0;
+      return '<button class="row'+(n===activeConv?' on':'')+'" data-conv="'+esc(n)+'"><span class="avatar" style="width:44px;height:44px">'+PERSON+'</span><span style="flex:1;min-width:0"><b style="font-size:14px;display:block">'+esc(n)+'</b><span class="sub" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(last[0]==='me'?'You: ':'')+esc(last[1])+'</span></span>'+(c.unread?'<i style="width:9px;height:9px;border-radius:5px;background:var(--orange)"></i>':'')+'</button>';
+    }).join('')||'<div class="sub" style="padding:16px">No conversations in this tab.</div>';
+    $$('.msg-badge').forEach(function(el){el.style.display=total?'flex':'none';el.textContent=total});
+    $$('[data-conv]').forEach(function(b){b.addEventListener('click',function(){openConv(b.dataset.conv)})});
+  }
+  function openConv(n){
+    if(!convs[n])return;
+    activeConv=n;convs[n].unread=0;
+    $('#dmName').textContent=n;$('#dlog').innerHTML='';
+    $('#celebBanner').style.display=convs[n].fresh?'flex':'none';
+    convs[n].fresh=false;
+    convs[n].msgs.forEach(function(m){addBubble('dlog',m[0],m[1])});
+    if(state.readReceipts&&convs[n].msgs.length&&convs[n].msgs[convs[n].msgs.length-1][0]==='me'){
+      var r=document.createElement('div');r.className='receipt';r.textContent='Read ✓✓';$('#dlog').appendChild(r);
+    }
+    $('#msgs').classList.add('chatopen');drawConvs();
+  }
+  $('#closeCeleb').addEventListener('click',function(){$('#celebBanner').style.display='none'});
+  $('#dmBack').addEventListener('click',function(){$('#msgs').classList.remove('chatopen')});
+  $('#dmCall').addEventListener('click',function(){if(activeConv)toast('Starting video call with '+activeConv+'...')});
+  $('#dmMenuBtn').addEventListener('click',function(){
+    if(!activeConv)return;
+    var act=prompt('Type action for '+activeConv+': mute, unmatch, block, or report');
+    if(act==='block')blockUser(activeConv);
+    else if(act==='report')openReport(activeConv);
+    else if(act==='unmatch'){delete convs[activeConv];activeConv=null;drawConvs();toast('Unmatched')}
+    else if(act==='mute')toast('Muted '+activeConv);
+  });
+  $('#sendPhoto').addEventListener('click',function(){if(activeConv){convs[activeConv].msgs.push(['me','📷 Sent a photo']);openConv(activeConv)}});
+  $('#sendVideo').addEventListener('click',function(){if(activeConv){convs[activeConv].msgs.push(['me','🎥 Sent a video']);openConv(activeConv)}});
+  $('#dmForm').addEventListener('submit',function(e){
+    e.preventDefault();var i=$('input',e.target),v=i.value.trim();if(!v||!activeConv)return;
+    var n=activeConv;convs[n].msgs.push(['me',v]);i.value='';openConv(n);
+    $('#typingInd').style.display='block';
+    setTimeout(function(){$('#typingInd').style.display='none';convs[n].msgs.push(['them','Sounds great!']);if(activeConv===n)openConv(n);else{convs[n].unread=1;drawConvs()}},1200);
+  });
+
+  renderDeck();drawLikes();drawMatches();drawNotifs();drawConvs();nav('discover');
+})();
+</script>
+</body>
+</html>
